@@ -2,6 +2,10 @@
 
 MForge is a browser-based 3D modeling and Roblox asset studio. It provides a self-contained interface for building, editing, animating, importing, and exporting 3D scenes directly in the browser.
 
+## Live demo
+
+Visit [MForge](https://nardjay.github.io/MForge/) to open the app.
+
 ## Features
 
 - Add and edit 3D primitives
