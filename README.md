@@ -4,7 +4,7 @@ MForge is a browser-based 3D modeling and Roblox asset studio. It provides a sel
 
 ## Live demo
 
-Visit [MForge](https://nardjay.github.io/MForge/) to open the app.
+[Open MForge](https://nardjay.github.io/MForge/MeshForgev2%20(1).html)
 
 ## Features
 
