@@ -152,6 +152,12 @@ document.getElementById('anim-del-kf').addEventListener('click', () => {
 });
 
 document.getElementById('anim-play-btn').addEventListener('click', () => {
+  const dur = Math.max(0.5, Number(document.getElementById('anim-duration').value) || 4);
+  if (!state.animPlaying && !document.getElementById('anim-loop').checked && state.animTime >= dur) {
+    state.animTime = 0;
+    applyAnimationAtTime(0);
+    updateAnimTimeUI();
+  }
   state.animPlaying = !state.animPlaying;
   document.getElementById('anim-play-btn').textContent = state.animPlaying ? 'Pause' : 'Play';
   if (state.animPlaying) requestRender(10);
