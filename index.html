@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MESHFORGE 3D — Browser 3D Modeling &amp; Roblox Asset Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -130,7 +130,9 @@
 
       <!-- CENTER: 3D VIEWPORT -->
       <section class="viewport-wrap" id="viewport-wrap">
-        <canvas id="viewport-canvas"></canvas>
+        <canvas id="viewport-canvas" role="img" aria-label="Interactive 3D model viewport">
+          Your browser does not support the canvas element required for the 3D viewport.
+        </canvas>
         <div class="vertex-hint" id="vertex-hint" style="display:none;">
           <strong>VERTEX MODE</strong> — drag the yellow points to reshape the selected mesh corner-by-corner. Press Q to exit.
         </div>
