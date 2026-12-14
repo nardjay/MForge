@@ -1,13 +1,670 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=MeshForgev2%20(1).html">
-  <link rel="canonical" href="MeshForgev2%20(1).html">
-  <title>MForge</title>
-  <script>window.location.replace("MeshForgev2%20(1).html");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MESHFORGE 3D — Browser 3D Modeling &amp; Roblox Asset Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css?v=3" />
+  <link rel="stylesheet" href="css/layout.css?v=3" />
+  <link rel="stylesheet" href="css/panels.css?v=3" />
+  <link rel="stylesheet" href="css/components.css?v=3" />
 </head>
 <body>
-  <p>Opening <a href="MeshForgev2%20(1).html">MForge</a>.</p>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="brand-title">MESHFORGE 3D</span>
+        <span class="brand-sub">Roblox Asset Studio</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="tb-btn" id="btn-new-project" title="New Project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span class="tb-label">New</span>
+        </button>
+        <button class="tb-btn" id="btn-open-project" title="Import .GLB, .OBJ, .STL, .RBXM, .RBXL, .RBXMX, .RBXLX, .JS, or .JSON Project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="tb-label">Import</span>
+        </button>
+        <input type="file" id="file-open-project" accept=".json,.meshforge.json,.glb,.obj,.js,.stl,.rbxm,.rbxl,.rbxmx,.rbxlx" hidden />
+        <button class="tb-btn" id="btn-save-project" title="Save Project (.json)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span class="tb-label">Save</span>
+        </button>
+
+        <div class="tb-sep"></div>
+
+        <button class="tb-btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          <span class="tb-label">Undo</span>
+        </button>
+        <button class="tb-btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+          <span class="tb-label">Redo</span>
+        </button>
+
+        <div class="tb-sep"></div>
+
+        <button class="tb-btn" id="btn-settings" title="Viewport &amp; Lighting Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="tb-label">Settings</span>
+        </button>
+
+        <button class="tb-btn primary" id="btn-export" title="Export GLB / OBJ for Roblox Studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE -->
+    <main class="workspace" id="workspace" data-mobile-tab="viewport">
+      <!-- LEFT SIDEBAR: OBJECT EXPLORER -->
+      <aside class="panel panel-left">
+        <div class="panel-header">
+          <span class="panel-title">Explorer</span>
+          <div class="panel-tools">
+            <button class="icon-btn" id="btn-expand-all" title="Expand All Groups">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-collapse-all" title="Collapse All Groups">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-show-all" title="Show All Hidden Objects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-create-group" title="New Group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            </button>
+            <div class="add-menu-wrap">
+              <button class="icon-btn" id="btn-add-primitive" title="Add Primitive Mesh">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="add-dropdown" id="add-primitive-menu">
+                <button class="dropdown-item" data-prim="box">Box</button>
+                <button class="dropdown-item" data-prim="sphere">Sphere</button>
+                <button class="dropdown-item" data-prim="cylinder">Cylinder</button>
+                <button class="dropdown-item" data-prim="cone">Cone</button>
+                <button class="dropdown-item" data-prim="torus">Torus</button>
+                <button class="dropdown-item" data-prim="plane">Plane</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="explorer-toolbar">
+          <input type="text" class="search-input" id="explorer-search" placeholder="Filter objects..." />
+        </div>
+
+        <div class="tree-container" id="explorer-tree" role="tree"></div>
+
+        <div class="explorer-footer">
+          <div style="display:flex;gap:3px;">
+            <button class="icon-btn" id="btn-group-selected" title="Group Selected (Ctrl+G)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-ungroup-selected" title="Ungroup Selected">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-duplicate" title="Duplicate (Ctrl+D)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <span id="explorer-count" style="font-size:10.5px;color:var(--text-muted);font-family:var(--font-mono);">0 items</span>
+          <button class="icon-btn" id="btn-delete" title="Delete Selected (Del)" style="color:#f87171;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER: 3D VIEWPORT -->
+      <section class="viewport-wrap" id="viewport-wrap">
+        <canvas id="viewport-canvas"></canvas>
+        <div class="vertex-hint" id="vertex-hint" style="display:none;">
+          <strong>VERTEX MODE</strong> — drag the yellow points to reshape the selected mesh corner-by-corner. Press Q to exit.
+        </div>
+        <div class="ctx-menu" id="ctx-menu" style="display:none;"></div>
+
+        <div class="vp-toolbar">
+          <button class="vp-btn active" id="tool-select" title="Select (Q / 1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+            <span>Select</span>
+          </button>
+          <button class="vp-btn" id="tool-translate" title="Move (W / 2)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+            <span>Move</span>
+          </button>
+          <button class="vp-btn" id="tool-rotate" title="Rotate (E / 3)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
+            <span>Rotate</span>
+          </button>
+          <button class="vp-btn" id="tool-scale" title="Scale (R / 4)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>Scale</span>
+          </button>
+          <button class="vp-btn" id="tool-vertex" title="Vertex Edit Mode (V / 5) — drag mesh corners">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><circle cx="5" cy="19" r="2.5"/><path d="M7.5 5h9M19 7.5v9M16.5 19h-9M5 16.5v-9"/></svg>
+            <span>Vertex</span>
+          </button>
+
+          <div class="vp-sep"></div>
+
+          <button class="vp-btn active" id="btn-mode-solid" title="Solid Shaded Mode">Solid</button>
+          <button class="vp-btn" id="btn-mode-wire" title="Wireframe Preview">Wire</button>
+
+          <div class="vp-sep"></div>
+
+          <button class="vp-btn active" id="btn-toggle-grid" title="Toggle Grid">Grid</button>
+          <button class="vp-btn active" id="btn-toggle-axes" title="Toggle World Axes">Axes</button>
+
+          <div class="vp-sep"></div>
+
+          <button class="vp-btn" id="btn-frame-selected" title="Frame Selected (F)">Frame</button>
+          <button class="vp-btn" id="btn-reset-camera" title="Reset Camera">Reset Cam</button>
+          <button class="vp-btn" id="btn-turntable" title="Auto-Rotate Turntable">Spin</button>
+        </div>
+
+        <div class="vp-hint">LMB: Select / Orbit &bull; Shift+Click: Multi-Select &bull; RMB: Pan &bull; Scroll: Zoom &bull; F: Frame</div>
+        <div class="vp-stats" id="vp-stats">Objects: 0 &bull; Tris: 0</div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: PROPERTIES & MATERIAL EDITOR -->
+      <aside class="panel panel-right">
+        <div class="panel-header">
+          <span class="panel-title">Inspector</span>
+          <span id="sel-badge" style="font-size:10.5px;color:var(--text-muted);">No Selection</span>
+        </div>
+
+        <div class="inspector-scroll" id="inspector-content">
+          <div class="inspector-empty">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <div>Select an object or group in the viewport or Explorer to edit its transform and material.</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- BOTTOM PANEL: AI CODE EXECUTOR & ANIMATION TIMELINE -->
+      <section class="panel panel-bottom">
+        <div class="panel-header" style="flex-wrap:wrap;height:auto;min-height:36px;gap:6px;padding:6px 10px;">
+          <div class="panel-title" style="flex-wrap:wrap;gap:6px;">
+            <button class="vp-btn active" id="tab-bottom-code" style="height:24px;padding:0 8px;">Code</button>
+            <button class="vp-btn" id="tab-bottom-anim" style="height:24px;padding:0 8px;">Animation</button>
+            <span style="font-size:10.5px;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:.3px;">Tools: 1-5</span>
+            <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary);cursor:pointer;text-transform:none;letter-spacing:0;">
+              <input type="checkbox" id="chk-replace-scene" checked />
+              Replace
+            </label>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;width:100%;justify-content:flex-end;">
+            <button class="btn-sm" id="btn-copy-ai-prompt" title="Copy full AI prompt + API docs">AI Prompt</button>
+            <button class="btn-sm" id="btn-load-js" title="Load a .js model file">Load .JS</button>
+            <input type="file" id="file-load-js" accept=".js,.txt" hidden />
+            <button class="btn-sm" id="btn-save-js" title="Download current script as .js">Save .JS</button>
+            <button class="btn-sm" id="btn-paste-code" title="Paste code from clipboard">Paste</button>
+            <button class="btn-sm" id="btn-api-docs">Docs</button>
+            <button class="btn-sm" id="btn-clear-code">Clear</button>
+            <button class="btn-sm run" id="btn-run-code" title="Run Code (Ctrl+Enter)" style="padding:0 12px;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Run Code
+            </button>
+          </div>
+        </div>
+
+        <div class="code-body" id="bottom-code-view">
+          <div class="code-editor-wrap">
+            <textarea id="code-editor" spellcheck="false" placeholder="// Paste AI-generated JavaScript model code using the `model` API..."></textarea>
+          </div>
+          <div class="console-wrap">
+            <div class="console-header">
+              <span>Execution Console</span>
+              <button id="btn-clear-console" style="font-size:10px;color:var(--text-secondary);">Clear</button>
+            </div>
+            <div class="console-log" id="console-log"></div>
+          </div>
+        </div>
+
+        <div id="bottom-anim-view" style="display:none;flex:1;flex-direction:column;padding:10px 14px;gap:10px;overflow-y:auto;background:#0b0e14;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn-sm run" id="anim-play-btn">Play</button>
+            <button class="btn-sm" id="anim-stop-btn">Stop</button>
+            <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary);">
+              <input type="checkbox" id="anim-loop" checked /> Loop
+            </label>
+            <span style="font-size:11px;color:var(--text-secondary);">Duration(s):</span>
+            <input type="number" id="anim-duration" value="4" min="0.5" max="30" step="0.5" class="prop-input" style="width:60px;height:24px;" />
+            <button class="btn-sm" id="anim-add-kf" style="background:var(--accent);border-color:var(--accent);color:#fff;">+ Keyframe Selected</button>
+            <button class="btn-sm" id="anim-del-kf">Delete Keyframe</button>
+            <span style="font-size:11px;color:var(--text-secondary);">Easing:</span>
+            <select id="anim-easing" class="prop-select" style="width:auto;height:24px;font-size:11px;">
+              <option value="linear">Linear</option>
+              <option value="easeInOut" selected>Ease In-Out</option>
+              <option value="bounce">Bounce</option>
+              <option value="elastic">Elastic</option>
+            </select>
+            <span style="font-size:11px;color:var(--text-secondary);margin-left:6px;">Presets:</span>
+            <button class="btn-sm anim-preset" data-preset="spin" title="Full 360° spin (selected object)">Spin</button>
+            <button class="btn-sm anim-preset" data-preset="bob" title="Float up and down">Bob</button>
+            <button class="btn-sm anim-preset" data-preset="pulse" title="Scale breathing">Pulse</button>
+            <button class="btn-sm anim-preset" data-preset="swing" title="Rock back and forth">Swing</button>
+            <button class="btn-sm anim-preset" data-preset="orbit" title="Circle around scene center">Orbit</button>
+            <span id="anim-time-label" style="margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--text-primary);">0.00s / 4.00s</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="range" id="anim-scrubber" min="0" max="4" step="0.05" value="0" style="flex:1;accent-color:var(--accent);" />
+          </div>
+          <div id="anim-kf-list" style="display:flex;flex-wrap:wrap;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">
+            <span>Select an object, move the scrubber, and click "+ Keyframe Selected" to animate. Animated tracks export directly to .GLB / .GLTF!</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-nav" id="mobile-nav">
+      <button class="mobile-tab active" data-tab="viewport">Viewport</button>
+      <button class="mobile-tab" data-tab="explorer">Explorer</button>
+      <button class="mobile-tab" data-tab="inspector">Inspector</button>
+      <button class="mobile-tab" data-tab="code">Code</button>
+    </nav>
+  </div>
+
+  <!-- EXPORT MODAL -->
+  <div class="modal-backdrop" id="modal-export">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Export Model &amp; Roblox Studio</span>
+        <button class="icon-btn" data-close-modal="modal-export">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div class="prop-section">
+          <div class="prop-section-title">Roblox Studio Export Profile</div>
+          <div class="prop-row">
+            <span class="prop-label">Asset Name</span>
+            <input type="text" class="prop-input" id="export-filename" value="FantasySword" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Export Mode</span>
+            <select class="prop-select" id="export-mode">
+              <option value="hierarchy">Separate MeshParts (Preserve Hierarchy &amp; Names)</option>
+              <option value="combined">Single Combined Mesh</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Scope</span>
+            <label style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--text-secondary);cursor:pointer;">
+              <input type="checkbox" id="export-selection-only" /> Selected objects only
+              <span id="export-scope-hint" style="color:var(--text-muted);font-size:11px;"></span>
+            </label>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Roblox Scale</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="number" step="0.05" min="0.01" max="100" class="prop-input" id="export-scale" value="1" style="width:90px;" />
+              <span style="color:var(--text-muted);font-size:11px;">1 unit = 1 stud (1.0 default)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="export-validation-box" class="alert-box info">
+          Checking scene compatibility...
+        </div>
+
+        <button class="tb-btn primary" id="btn-export-pack4" onclick="exportRobloxPack()" style="width:100%;justify-content:center;margin:4px 0 10px;height:38px;font-size:13px;">
+          &#128230; Download All 4 for Roblox Studio (.glb .fbx .obj .rbxm)
+        </button>
+
+        <div class="prop-section-title" style="margin-top:2px;">Roblox Studio Formats</div>
+        <div class="export-grid">
+          <div class="export-card">
+            <strong style="font-size:13px;">GLB Binary (.glb)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">RECOMMENDED for Roblox <strong>Import 3D</strong> (accepts .fbx .obj .gltf .glb). Exact viewport mesh, PBR colors, textures &amp; hierarchy — no downgrade.</span>
+            <button class="tb-btn primary" id="btn-do-export-glb" style="justify-content:center;margin-top:auto;">Download .GLB</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Roblox Binary Model (.rbxm)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Native Roblox binary model file. Drag &amp; drop into Roblox Studio Workspace (primitive Part approximation).</span>
+            <button class="tb-btn" id="btn-do-export-rbxm" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .RBXM</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Roblox Binary Place (.rbxl)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Full Roblox binary place file with Workspace &amp; Baseplate. Opens directly in Roblox Studio.</span>
+            <button class="tb-btn" id="btn-do-export-rbxl" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .RBXL</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Roblox XML Model (.rbxmx)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Human-readable Roblox XML Model with named Models &amp; editable Parts.</span>
+            <button class="tb-btn" id="btn-do-export-rbxmx" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .RBXMX</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Roblox XML Place (.rbxlx)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Full Roblox XML Place file with Workspace, Lighting &amp; Baseplate.</span>
+            <button class="tb-btn" id="btn-do-export-rbxlx" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .RBXLX</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Roblox Luau Script (.luau)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Paste-and-run Roblox Studio Command Bar script that spawns Parts, Colors, Materials &amp; Welds.</span>
+            <button class="tb-btn" id="btn-do-export-luau" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .LUAU</button>
+          </div>
+        </div>
+
+        <div class="prop-section-title" style="margin-top:6px;">Other Engines &amp; Universal 3D</div>
+        <div class="export-grid">
+          <div class="export-card">
+            <strong style="font-size:13px;">glTF 2.0 JSON (.gltf)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Self-contained JSON glTF for Godot, Unity, Unreal, Blender &amp; Web.</span>
+            <button class="tb-btn" id="btn-do-export-gltf" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .GLTF</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Wavefront OBJ + MTL</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Universal mesh (.obj) + multi-material (.mtl) for Blender, Maya, Unity &amp; Roblox.</span>
+            <button class="tb-btn" id="btn-do-export-obj" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .OBJ + .MTL</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Binary STL (.stl)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">3D printing, CAD, Unity &amp; Unreal watertight triangle mesh.</span>
+            <button class="tb-btn" id="btn-do-export-stl" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .STL</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Collada (.dae)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">XML scene hierarchy &amp; materials for Godot, Blender &amp; SketchUp.</span>
+            <button class="tb-btn" id="btn-do-export-dae" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .DAE</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Stanford PLY (.ply)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Vertex-colored triangle mesh for MeshLab, Blender &amp; 3D tools.</span>
+            <button class="tb-btn" id="btn-do-export-ply" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .PLY</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Universal Scene (.usda)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">OpenUSD ASCII for Unreal Engine, Apple RealityKit/VisionOS &amp; Houdini.</span>
+            <button class="tb-btn" id="btn-do-export-usda" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .USDA</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">ASCII FBX (.fbx)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Full FBX 7.4 scene (Definitions, normals, materials) for Roblox <strong>Import 3D</strong>, Unity, Unreal &amp; Blender.</span>
+            <button class="tb-btn" id="btn-do-export-fbx" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .FBX</button>
+          </div>
+          <div class="export-card">
+            <strong style="font-size:13px;">Project JSON (.json)</strong>
+            <span style="color:var(--text-secondary);font-size:11px;">Saves full hierarchy, transforms, materials, and script code to reopen in MESHFORGE 3D.</span>
+            <button class="tb-btn" id="btn-do-export-json" style="justify-content:center;background:var(--bg-input);border-color:var(--border-strong);color:var(--text-primary);margin-top:auto;">Download .JSON</button>
+          </div>
+        </div>
+
+        <div class="alert-box warn">
+          <strong>How to get your EXACT viewport model into Roblox (no downgrade):</strong><br/>
+          &bull; <strong>Use .GLB (or .FBX / .OBJ / .GLTF) with Studio &rarr; Home &rarr; Import 3D.</strong> Roblox creates real <code>MeshPart</code>s with the exact silhouettes you see (Extrude, Lathe, Tube, CSG cuts, imports), plus colors, metallic/roughness and emissive.<br/>
+          &bull; <strong>Native Roblox files (.RBXM, .RBXL, .RBXMX, .RBXLX, .LUAU)</strong> only use primitive <code>Part</code>s (Block, Ball, Cylinder, Wedge), so custom shapes are approximated by their bounding boxes — they are best for blocky builds, not sculpted meshes.<br/>
+          &bull; Viewport background, grid and lighting are editor-only; engines apply their own lighting to the imported materials.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" data-close-modal="modal-export">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <span class="modal-title">Viewport &amp; Lighting Settings</span>
+        <button class="icon-btn" data-close-modal="modal-settings">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div class="prop-section">
+          <div class="prop-section-title">Studio Lighting</div>
+          <div class="prop-row">
+            <span class="prop-label">Key Light</span>
+            <div class="slider-row">
+              <input type="range" id="set-key-intensity" min="0" max="4" step="0.1" value="2.2" />
+              <span class="slider-val" id="val-key-intensity">2.2</span>
+            </div>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Ambient / AO</span>
+            <div class="slider-row">
+              <input type="range" id="set-amb-intensity" min="0" max="2.5" step="0.1" value="0.9" />
+              <span class="slider-val" id="val-amb-intensity">0.9</span>
+            </div>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Exposure</span>
+            <div class="slider-row">
+              <input type="range" id="set-exposure" min="0.4" max="2.2" step="0.05" value="1.15" />
+              <span class="slider-val" id="val-exposure">1.15</span>
+            </div>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Shadows</span>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="set-shadows" checked /> Enable Soft Shadows
+            </label>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Lighting Preset</span>
+            <select class="prop-select" id="set-lighting-preset">
+              <option value="studio">Studio Neutral</option>
+              <option value="daylight">Bright Daylight</option>
+              <option value="cyberpunk">Cyberpunk Neon</option>
+              <option value="sunset">Warm Sunset</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Transform Snap</span>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="set-snap" /> Snap (0.25 move / 15&deg; rot)
+            </label>
+          </div>
+        </div>
+
+        <div class="prop-section">
+          <div class="prop-section-title">Viewport, Camera &amp; Grid</div>
+          <div class="prop-row">
+            <span class="prop-label">Background</span>
+            <select class="prop-select" id="set-bg-theme">
+              <option value="studio">Dark Studio</option>
+              <option value="midnight">Midnight Blue</option>
+              <option value="slate">Slate Gray</option>
+              <option value="sky">Daylight Sky</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Camera FOV</span>
+            <div class="slider-row">
+              <input type="range" id="set-fov" min="25" max="85" step="1" value="45" />
+              <span class="slider-val" id="val-fov">45&deg;</span>
+            </div>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Grid Size</span>
+            <select class="prop-select" id="set-grid-size">
+              <option value="24" selected>24 Studs (Standard)</option>
+              <option value="100">100 Studs (Medium)</option>
+              <option value="500">500 Studs (Large Map)</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Resolution</span>
+            <select class="prop-select" id="set-resolution">
+              <option value="0.5">0.5x (Ultra Fast)</option>
+              <option value="1" selected>1.0x (Native)</option>
+              <option value="1.25">1.25x (Balanced)</option>
+              <option value="1.5">1.5x (Sharp)</option>
+              <option value="2">2.0x (Ultra HD)</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Shadow Quality</span>
+            <select class="prop-select" id="set-shadow-res">
+              <option value="0">Off (Fastest)</option>
+              <option value="512">Low (512px)</option>
+              <option value="1024" selected>Medium (1024px)</option>
+              <option value="2048">High (2048px)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button class="btn-sm" id="btn-reset-settings">Reset Defaults</button>
+        <button class="btn-sm" data-close-modal="modal-settings">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API DOCS MODAL -->
+  <div class="modal-backdrop" id="modal-api">
+    <div class="modal" style="max-width:720px;">
+      <div class="modal-header">
+        <span class="modal-title">MESHFORGE 3D — Advanced Model API &amp; AI Reference</span>
+        <button class="icon-btn" data-close-modal="modal-api">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-box info">
+          <strong>Runtime Environment:</strong> Isolated Web Worker (6s timeout, 1000 max ops). <code>+Y</code> is up, <code>Y = 0</code> is the ground floor, <code>1 unit = 1 Roblox stud</code>, and <code>rotation: [rx, ry, rz]</code> is in <strong>degrees</strong>. Errors report the exact method, argument and line number.
+        </div>
+
+        <div class="prop-section">
+          <div class="prop-section-title">1. Hierarchy &amp; Common Options</div>
+          <div class="code-snippet">model.createGroup("RootGroup");
+model.createGroup({ name: "SubAssembly", parent: "RootGroup", position: [0, 1, 0], rotation: [0, 45, 0], scale: [1, 1, 1] });
+
+// Common options supported on ALL create* mesh methods:
+// name, parent, position: [x,y,z], rotation: [rx,ry,rz] (deg), scale: [sx,sy,sz], visible,
+// color: "#RRGGBB" OR a named color: "gold","silver","crimson","emerald","sapphire","ruby",
+//   "obsidian","steel","copper","bronze","ivory","slate","amber","violet","teal","rose",
+//   "ocean","forest","rust","sand","snow","coal","sandstone","lavender","magenta","peridot",
+//   "platinum","onyx","pewter","brick","denim","mustard","mint","coral","wine","navy",
+//   "khaki","olive","tan","charcoal","royal","sky","lime","olive" … (case-insensitive)
+// material: { metallic, roughness, opacity, transparent, emissive, emissiveIntensity,
+//   flatShading, doubleSide,
+//   texture: "none"|"brushed"|"leather"|"wood"|"checker"|"metal"|"diamondplate"|"carbon"|
+//     "rust"|"circuit"|"stone"|"brick"|"sand"|"snow"|"fabric"|"scales"|"ice"|"marble"|
+//     "chainlink"|"tile"|"dirt"|"honeycomb" }</div>
+        </div>
+
+        <div class="prop-section">
+          <div class="prop-section-title">2. Primitives &amp; Architectural Shapes</div>
+          <div class="code-snippet">model.createBox({ name: "Hull", size: [2, 1, 3], position: [0, 0.5, 0], color: "#475569" });
+model.createWedge({ name: "Ramp", size: [2, 1, 2], position: [0, 0.5, 0], color: "#64748B" }); // Right-angled ramp / Roblox WedgePart
+model.createSphere({ name: "Orb", radius: 0.6, widthSegments: 24, heightSegments: 18, color: "#3B82F6" });
+model.createCapsule({ name: "Tank", radius: 0.35, length: 1.4, radialSegments: 20, color: "#94A3B8" });
+model.createCylinder({ name: "Pillar", radiusTop: 0.4, radiusBottom: 0.5, height: 3, radialSegments: 24, color: "#9CA3AF" });
+model.createCone({ name: "Spike", radius: 0.3, height: 1.2, radialSegments: 16, color: "#D4AF37" });
+model.createTorus({ name: "Ring", radius: 0.8, tube: 0.12, radialSegments: 14, tubularSegments: 32, color: "#D4AF37" });
+model.createRing({ name: "Washer", innerRadius: 0.3, outerRadius: 0.6, thetaSegments: 24, color: "#94A3B8" });
+model.createIcosahedron({ name: "Crystal", radius: 0.5, detail: 0, color: "#38BDF8", material: { flatShading: true } });
+model.createOctahedron({ name: "Gem", radius: 0.4, detail: 0, color: "#EF4444", material: { flatShading: true } });
+model.createPlane({ name: "Banner", width: 2, height: 3, color: "#991B1B" });</div>
+        </div>
+
+        <div class="prop-section">
+          <div class="prop-section-title">3. Sculpted Geometry (Extrude, Lathe, Tube, Buffer)</div>
+          <div class="code-snippet">model.createExtrude({
+  name: "Blade",
+  points: [[0,0], [0.22,0.2], [0.16,3.4], [0,4.2], [-0.16,3.4], [-0.22,0.2]],
+  depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, center: true,
+  color: "#D0D7DE", material: { metallic: 0.9, roughness: 0.18 }, parent: "Sword"
+});
+model.createLathe({
+  name: "Chalice",
+  points: [[0.01,0], [0.4,0], [0.12,0.3], [0.1,0.9], [0.5,1.4], [0.45,1.45]],
+  segments: 24, center: false, color: "#D4AF37", material: { metallic: 0.92, roughness: 0.2 }
+});
+model.createTube({
+  name: "Cable",
+  points: [[0,0,0], [0.4,0.8,0.2], [1.2,1.0,0]], radius: 0.06, tubularSegments: 24, radialSegments: 10, closed: false
+});
+model.createBufferGeometry({
+  name: "CustomTri", vertices: [0,1,0, -1,0,0, 1,0,0], indices: [0,1,2], color: "#10B981"
+});</div>
+        </div>
+
+        <div class="prop-section">
+          <div class="prop-section-title">4. Modifiers, Cloning, Mirroring &amp; Arrays</div>
+          <div class="code-snippet">model.clone("Blade", { name: "Blade_2", position: [0.5, 1, 0], rotation: [0, 180, 0], color: "#94A3B8" });
+model.mirror("Wing_Left", { axis: "x", name: "Wing_Right", parent: "Jet" }); // Mirrors position &amp; rotation across X/Y/Z
+model.setTransform("Hull", { position: [0, 1.2, 0], rotation: [0, 15, 0] }); // Preserves geometry &amp; ID
+model.setMaterial("Hull", { color: "#1E293B", metallic: 0.8 }); // Merges with existing material
+
+// CSG Boolean Operations (cut holes, doorways, combine shapes)
+model.boolean({ op: "subtract", target: "Wall", tool: "DoorCutout", name: "Wall_Door", removeTool: true }); // op: "subtract" | "union" | "intersect"
+
+// Radial pattern helper (runs synchronously inside worker)
+model.radialArray({ count: 8, radius: 1.2, center: [0, 0.5, 0], axis: "y" }, (i, angleDeg, pos) => {
+  model.createBox({ name: "Bolt_" + i, size: [0.1, 0.2, 0.1], position: pos, rotation: [0, -angleDeg, 0] });
+});</div>
+        </div>
+
+        <div class="prop-section">
+          <div class="prop-section-title">5. Animations (export to GLB/glTF &amp; preview with Play)</div>
+          <div class="code-snippet">// Spin: full 360° turn around an axis (deg/s feel via duration)
+model.animate("Rotor", { mode: "spin", axis: "y", turns: 2, duration: 4 });
+// Bob: float up &amp; down (amplitude in studs)
+model.animate("Crystal", { mode: "bob", amplitude: 0.4, duration: 2 });
+// Pulse: scale breathing
+model.animate("Gem", { mode: "pulse", amount: 0.15, duration: 1.5 });
+// Swing: rotate back and forth around a pivot axis
+model.animate("Door", { mode: "swing", axis: "y", angle: 95, duration: 3 });
+// Orbit: circle around a center point
+model.animate("Moon", { mode: "orbit", center: [0, 3, 0], radius: 2, duration: 6 });
+// Custom keyframes: explicit list of {time, position?, rotation?, scale?}
+model.animate("Elevator", { keyframes: [
+  { time: 0, position: [0, 0, 0] },
+  { time: 2, position: [0, 5, 0] },
+  { time: 4, position: [0, 0, 0] }
+]});</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" id="btn-copy-docs-prompt">Copy AI Prompt + Docs</button>
+        <button class="btn-sm" data-close-modal="modal-api">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Three.js r128 UMD & Addons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+
+  <!-- MESHFORGE 3D application modules (classic scripts, load order matters) -->
+  <script src="js/three-fallbacks.js?v=3"></script>
+  <script src="js/constants.js?v=3"></script>
+  <script src="js/utils.js?v=3"></script>
+  <script src="js/viewport3d.js?v=3"></script>
+  <script src="js/core.js?v=3"></script>
+  <script src="js/project.js?v=3"></script>
+  <script src="js/csg.js?v=3"></script>
+  <script src="js/executor.js?v=3"></script>
+  <script src="js/explorer.js?v=3"></script>
+  <script src="js/inspector.js?v=3"></script>
+  <script src="js/interaction.js?v=3"></script>
+  <script src="js/exporters.js?v=3"></script>
+  <script src="js/ui.js?v=3"></script>
+  <script src="js/importers.js?v=3"></script>
+  <script src="js/rbxm-import.js?v=3"></script>
+  <script src="js/export-ui.js?v=3"></script>
+  <script src="js/roblox-export.js?v=3"></script>
+  <script src="js/settings.js?v=3"></script>
+  <script src="js/code-ui.js?v=3"></script>
+  <script src="js/renderloop.js?v=3"></script>
+  <script src="js/timeline.js?v=3"></script>
+  <script src="js/boot.js?v=3"></script>
 </body>
 </html>
