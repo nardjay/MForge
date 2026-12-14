@@ -13,6 +13,9 @@ function setTool(tool) {
   });
   if (tool !== 'select') transformControls.setMode(tool);
   syncGizmoSelection();
+  if (tool !== 'select' && tool !== 'vertex' && !getPrimarySelected()) {
+    showToast(`Select an object in the viewport or Explorer before using ${tool}.`, 'info');
+  }
   requestRender(10);
 }
 
