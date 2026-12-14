@@ -22,6 +22,7 @@ codeEditor.addEventListener('keydown', (e) => {
     const end = codeEditor.selectionEnd;
     codeEditor.value = codeEditor.value.substring(0, start) + '  ' + codeEditor.value.substring(end);
     codeEditor.selectionStart = codeEditor.selectionEnd = start + 2;
+    autosaveLocal();
   }
 });
 
@@ -37,6 +38,7 @@ document.getElementById('btn-save-js').addEventListener('click', () => {
 
 document.getElementById('btn-clear-code').addEventListener('click', () => {
   codeEditor.value = '';
+  autosaveLocal();
 });
 
 document.getElementById('btn-clear-console').addEventListener('click', () => {

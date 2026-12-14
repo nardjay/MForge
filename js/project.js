@@ -121,7 +121,10 @@ function loadProjectJSON(data, pushHistory = true) {
 function commitHistory(label = 'Edit') {
   if (state.isRestoring) return;
   const snapshot = JSON.stringify(modelRoot.children.map(serializeNode));
-  if (state.historyIndex >= 0 && state.history[state.historyIndex] === snapshot) return;
+  if (state.historyIndex >= 0 && state.history[state.historyIndex] === snapshot) {
+    autosaveLocal();
+    return;
+  }
   state.history = state.history.slice(0, state.historyIndex + 1);
   state.history.push(snapshot);
   // IMPROVEMENT: size-aware undo depth. Buffer-type meshes (CSG results, imports)
@@ -161,6 +164,7 @@ function restoreSnapshot(jsonStr) {
   state.selectedIds = state.selectedIds.filter(id => findObjectById(id));
   syncGizmoSelection();
   refreshAllUI();
+  autosaveLocal();
 }
 
 function updateUndoRedoButtons() {
@@ -168,21 +172,26 @@ function updateUndoRedoButtons() {
   document.getElementById('btn-redo').disabled = state.historyIndex >= state.history.length - 1;
 }
 
+function persistAutosave() {
+  try {
+    localStorage.setItem('meshforge_autosave_v1', JSON.stringify(exportProjectJSON()));
+    return true;
+  } catch (e) {
+    const reason = e && e.name === 'QuotaExceededError'
+      ? 'storage quota exceeded (scene too large)'
+      : (e && e.message) || String(e);
+    if (typeof logConsole === 'function') logConsole('Autosave failed: ' + reason, 'warn');
+    return false;
+  }
+}
+
 function autosaveLocal() {
   // IMPROVEMENT: debounce so rapid slider drags / repeated edits do not
   // repeatedly JSON-stringify the whole scene onto the main thread.
   clearTimeout(autosaveLocal._timer);
-  autosaveLocal._timer = setTimeout(() => {
-    try {
-      localStorage.setItem('meshforge_autosave_v1', JSON.stringify(exportProjectJSON()));
-    } catch (e) {
-      if (typeof logConsole === 'function') logConsole('Autosave failed: ' + (e && e.name === 'QuotaExceededError' ? 'storage quota exceeded (scene too large)' : e.message), 'warn');
-    }
-  }, 400);
+  autosaveLocal._timer = setTimeout(persistAutosave, 400);
 }
 autosaveLocal.flush = () => {
   clearTimeout(autosaveLocal._timer);
-  try {
-    localStorage.setItem('meshforge_autosave_v1', JSON.stringify(exportProjectJSON()));
-  } catch (e) {}
+  return persistAutosave();
 };

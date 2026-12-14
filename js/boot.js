@@ -69,13 +69,17 @@ window.addEventListener('load', () => {
     const saved = localStorage.getItem('meshforge_autosave_v1');
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (parsed && Array.isArray(parsed.objects) && parsed.objects.length > 0) {
+      if (parsed && Array.isArray(parsed.objects) &&
+          (parsed.objects.length > 0 || typeof parsed.code === 'string' ||
+           (Array.isArray(parsed.animations) && parsed.animations.length > 0))) {
         loadProjectJSON(parsed, true);
         logConsole('Restored previous session from autosave.', 'info');
         restored = true;
       }
     }
-  } catch (e) {}
+  } catch (e) {
+    logConsole('Autosave restore failed: ' + ((e && e.message) || String(e)), 'warn');
+  }
   if (!restored) {
     logConsole('MESHFORGE 3D ready. Paste a model script and press Run Code, or open the Docs for the full API. Tools: 1-5 hotkeys.', 'info');
     showToast('Write code & press Run — or press Docs for the API', 'info');

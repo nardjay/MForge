@@ -184,6 +184,7 @@ document.getElementById('btn-paste-code').addEventListener('click', async () => 
       const txt = await navigator.clipboard.readText();
       if (txt) {
         codeEditor.value = txt;
+        autosaveLocal();
         showToast('Code pasted — click Run Code!', 'success');
         return;
       }

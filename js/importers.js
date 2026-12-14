@@ -355,6 +355,7 @@ document.getElementById('file-open-project').addEventListener('change', (e) => {
           showToast(`Imported ${file.name}`, 'success');
         } else if (ext === 'js') {
           codeEditor.value = reader.result;
+          autosaveLocal();
           executeModelCode(reader.result, document.getElementById('chk-replace-scene').checked);
         } else {
           const parsed = JSON.parse(reader.result);
@@ -377,6 +378,7 @@ document.getElementById('file-load-js').addEventListener('change', (e) => {
   const reader = new FileReader();
   reader.onload = () => {
     codeEditor.value = reader.result;
+    autosaveLocal();
     executeModelCode(reader.result, document.getElementById('chk-replace-scene').checked);
   };
   reader.readAsText(file);
